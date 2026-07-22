@@ -1,0 +1,1229 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+public/
+  domicilio-banner.png
+  domicilio-hero.png
+  domicilio-img.png
+  especiales-img.png
+  favicon.ico
+  favicon.svg
+  hero-bg.png
+  kess3-banner.png
+  mantenimiento-hero.png
+  mantenimiento-img.png
+  matenimiento.png
+  potencia-hero.png
+  reparacion-img.png
+  reparacion.png
+src/
+  layouts/
+    Layout.astro
+  pages/
+    domicilio.astro
+    index.astro
+    mantenimiento.astro
+    reparacion.astro
+    servicios-especiales.astro
+.gitignore
+AGENTS.md
+astro.config.mjs
+package.json
+README.md
+tsconfig.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="public/favicon.svg">
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 128 128">
+    <path d="M50.4 78.5a75.1 75.1 0 0 0-28.5 6.9l24.2-65.7c.7-2 1.9-3.2 3.4-3.2h29c1.5 0 2.7 1.2 3.4 3.2l24.2 65.7s-11.6-7-28.5-7L67 45.5c-.4-1.7-1.6-2.8-2.9-2.8-1.3 0-2.5 1.1-2.9 2.7L50.4 78.5Zm-1.1 28.2Zm-4.2-20.2c-2 6.6-.6 15.8 4.2 20.2a17.5 17.5 0 0 1 .2-.7 5.5 5.5 0 0 1 5.7-4.5c2.8.1 4.3 1.5 4.7 4.7.2 1.1.2 2.3.2 3.5v.4c0 2.7.7 5.2 2.2 7.4a13 13 0 0 0 5.7 4.9v-.3l-.2-.3c-1.8-5.6-.5-9.5 4.4-12.8l1.5-1a73 73 0 0 0 3.2-2.2 16 16 0 0 0 6.8-11.4c.3-2 .1-4-.6-6l-.8.6-1.6 1a37 37 0 0 1-22.4 2.7c-5-.7-9.7-2-13.2-6.2Z" />
+    <style>
+        path { fill: #000; }
+        @media (prefers-color-scheme: dark) {
+            path { fill: #FFF; }
+        }
+    </style>
+</svg>
+</file>
+
+<file path="src/layouts/Layout.astro">
+---
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="ElectriCars - Taller Eléctrico Automotriz y Potenciación" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{title} | ElectriCars</title>
+	</head>
+	<body>
+		<!-- Menú de Navegación (Navbar) -->
+		<header class="navbar">
+			<div class="logo">
+				<a href="/">⚡ Electri<span>Cars</span></a>
+			</div>
+			<nav class="nav-links">
+				<a href="/reparacion">Reparación</a>
+				<a href="/mantenimiento">Mantenimiento</a>
+				<a href="/servicios-especiales">Servicios Especiales</a>
+				<a href="/domicilio">Domicilio</a>
+			</nav>
+			<div class="ctas">
+				<!-- Reemplazar con las coordenadas exactas de Rionegro -->
+				<a href="https://maps.google.com" target="_blank" class="btn btn-map">📍 Encuéntranos</a>
+				<!-- Reemplazar con el número real -->
+				<a href="https://wa.me/570000000000?text=Hola%20ElectriCars,%20necesito%20información%20sobre%20un%20servicio" target="_blank" class="btn btn-wa">💬 Contáctanos</a>
+			</div>
+		</header>
+
+		<!-- Aquí se inyectará el contenido de cada página -->
+		<main>
+			<slot />
+		</main>
+
+        <!-- ... tu etiqueta <main> y <slot /> ... -->
+		
+		<script>
+			// Lógica del Intersection Observer para animaciones al hacer scroll
+			const setupObserver = () => {
+				const observer = new IntersectionObserver((entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add('is-visible');
+							// Opcional: dejar de observar una vez que ya apareció
+							observer.unobserve(entry.target); 
+						}
+					});
+				}, {
+					threshold: 0.15 // Se activa cuando el 15% del elemento es visible
+				});
+
+				const hiddenElements = document.querySelectorAll('.animate-on-scroll');
+				hiddenElements.forEach((el) => observer.observe(el));
+			};
+
+			// Ejecutar cuando el DOM esté listo
+			document.addEventListener('DOMContentLoaded', setupObserver);
+		</script>
+
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--bg-dark: #121212;
+		--bg-card: #1E1E1E;
+		--electric-blue: #00E5FF;
+		--racing-red: #FF1744;
+		--text-main: #F5F5F5;
+	}
+	
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
+	html {
+		font-family: 'Montserrat', system-ui, sans-serif;
+		background: var(--bg-dark);
+		color: var(--text-main);
+	}
+
+	/* Estilos básicos del Navbar */
+	.navbar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 1rem 5%;
+		background: rgba(18, 18, 18, 0.9);
+		backdrop-filter: blur(10px);
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.logo a {
+		font-size: 1.5rem;
+		font-weight: 800;
+		color: var(--text-main);
+		text-decoration: none;
+	}
+	.logo span {
+		color: var(--electric-blue);
+	}
+
+	.nav-links a {
+		color: var(--text-main);
+		text-decoration: none;
+		margin: 0 1rem;
+		font-weight: 500;
+		transition: color 0.3s;
+	}
+	.nav-links a:hover {
+		color: var(--electric-blue);
+	}
+
+	.btn {
+		padding: 0.5rem 1rem;
+		border-radius: 4px;
+		text-decoration: none;
+		font-weight: bold;
+		margin-left: 0.5rem;
+	}
+	.btn-map {
+		background-color: var(--bg-card);
+		color: var(--electric-blue);
+		border: 1px solid var(--electric-blue);
+	}
+	.btn-wa {
+		background-color: #25D366; /* Color de WhatsApp */
+		color: #121212;
+	}
+
+	.animate-on-scroll {
+		opacity: 0;
+		transform: scale(0.85); /* Empieza más pequeño */
+		transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.animate-on-scroll.is-visible {
+		opacity: 1;
+		transform: scale(1); /* Crece a su tamaño normal */
+	}
+
+
+</style>
+</file>
+
+<file path="src/pages/domicilio.astro">
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Servicio a Domicilio">
+	<section class="page-hero animate-on-scroll">
+		<div class="hero-overlay"></div>
+		<div class="page-hero-content">
+			<h1>RESCATE <br><span class="highlight">A DOMICILIO</span></h1>
+			<p>Llevamos la tecnología y el diagnóstico de ElectriCars directo a donde te encuentres.</p>
+		</div>
+	</section>
+
+	<section class="details-section">
+		<div class="intro-text animate-on-scroll">
+			<h2>COBERTURA RÁPIDA Y EFICIENTE</h2>
+			<p>Sabemos que un corto circuito o una batería muerta no avisan. Nuestras unidades móviles están equipadas para brindarte solución inmediata en Rionegro y el Oriente Antioqueño.</p>
+		</div>
+
+		<!-- BANNER DE WHATSAPP GIGANTE -->
+		<div class="bottom-cta animate-on-scroll">
+			<img src="/domicilio-banner.png" alt="Unidad Móvil" class="cta-bg" />
+			<div class="cta-overlay"></div>
+			<div class="cta-content">
+				<h2 style="color: #25D366;">¿ESTÁS VARADO AHORA MISMO?</h2>
+				<p style="margin-bottom: 2rem; color: #fff; font-size: 1.2rem;">Haz clic abajo para enviarnos tu ubicación exacta por WhatsApp y vamos en camino.</p>
+				<a href="https://wa.me/570000000000?text=Hola%20ElectriCars,%20necesito%20un%20servicio%20a%20domicilio%20urgente" target="_blank" class="btn-whatsapp">
+					🚨 SOLICITAR ASISTENCIA INMEDIATA
+				</a>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	/* Estilos base del Hero */
+	.page-hero { position: relative; width: 100%; height: 50vh; min-height: 400px; display: flex; align-items: center; justify-content: center; text-align: center; background-image: url('/domicilio-hero.png'); background-size: cover; background-position: center; border-bottom: 2px solid #25D366; }
+	.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(18, 18, 18, 0.85); z-index: 1; }
+	.page-hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 5%; }
+	.page-hero-content h1 { font-size: 3.5rem; font-weight: 900; text-transform: uppercase; margin-bottom: 1rem; letter-spacing: -1px; }
+	.page-hero-content .highlight { color: #25D366; text-shadow: 0 0 15px rgba(37, 211, 102, 0.4); }
+	.page-hero-content p { font-size: 1.2rem; color: #d0d0d0; }
+	.details-section { padding: 5rem 5%; background-color: var(--bg-dark); }
+	.intro-text { text-align: center; max-width: 700px; margin: 0 auto 4rem auto; }
+	.intro-text h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 1.5rem; }
+	.intro-text p { color: #a0a0a0; font-size: 1.1rem; line-height: 1.7; }
+	
+	/* Estilos del Banner CTA */
+	.bottom-cta { position: relative; border-radius: 12px; overflow: hidden; padding: 5rem 2rem; text-align: center; max-width: 1000px; margin: 0 auto; border: 1px solid rgba(37, 211, 102, 0.3); }
+	.cta-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+	.cta-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(0deg, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.7) 100%); z-index: 2; }
+	.cta-content { position: relative; z-index: 3; }
+	.cta-content h2 { font-size: 2.2rem; font-weight: 900; margin-bottom: 1rem; }
+	.btn-whatsapp { background-color: #25D366; color: #121212; padding: 1rem 2.5rem; font-size: 1.2rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; border-radius: 4px; display: inline-block; transition: all 0.3s ease; }
+	.btn-whatsapp:hover { background-color: #fff; color: #121212; box-shadow: 0 0 20px rgba(37, 211, 102, 0.5); transform: scale(1.05); }
+	
+	@media (max-width: 768px) { .page-hero-content h1 { font-size: 2.5rem; } .intro-text h2 { font-size: 2rem; } .bottom-cta { padding: 3rem 1.5rem; } }
+</style>
+</file>
+
+<file path="src/pages/index.astro">
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Inicio">
+	<!-- HERO SECTION -->
+	<section class="hero-showcase animate-on-scroll">
+		<div class="hero-overlay"></div>
+		<div class="hero-content">
+			<h1>POTENCIA & <br><span class="highlight">CHIPTUNING</span></h1>
+			<p>Tecnología Kess 3, remapeo de ECU y máximo rendimiento.</p>
+			<div class="hero-buttons">
+				<a href="/servicios-especiales" class="btn-primary">VER SERVICIOS ESPECIALES</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- SECCIÓN ALTERNADA -->
+	<section class="services-grid">
+		
+		<!-- Fila 1: Reparación Avanzada (Texto Izquierda) -->
+		<div class="showcase-row animate-on-scroll">
+			<div class="showcase-text">
+				<h2>REPARACIÓN <br>AVANZADA</h2>
+				<p class="subtitle">CABLEADO, SENSORES, ARRANCADORES, ALTERNADORES</p>
+				<p class="description">Solucionamos fallas eléctricas complejas y cortos desde la raíz con equipos de medición milimétrica.</p>
+				<a href="/reparacion" class="btn-outline">Saber más ➔</a>
+			</div>
+			<div class="showcase-img-container">
+				<img src="/reparacion-img.png" alt="Reparación Avanzada" />
+			</div>
+		</div>
+
+		<!-- Fila 2: Mantenimiento Digital (Texto Derecha) -->
+		<div class="showcase-row reverse animate-on-scroll">
+			<div class="showcase-text">
+				<h2>MANTENIMIENTO <br>DIGITAL</h2>
+				<p class="subtitle">ESCÁNER, INYECCIÓN, BATERÍAS, DIAGNÓSTICO</p>
+				<p class="description">Prevención inteligente basada en lectura de datos de la computadora de tu vehículo.</p>
+				<a href="/mantenimiento" class="btn-outline">Saber más ➔</a>
+			</div>
+			<div class="showcase-img-container">
+				<img src="/mantenimiento-img.png" alt="Mantenimiento Digital" />
+			</div>
+		</div>
+
+		<!-- Fila 3: Servicios Especiales (Texto Izquierda) -->
+		<div class="showcase-row animate-on-scroll">
+			<div class="showcase-text">
+				<h2>POTENCIA & <br>CHIPTUNING</h2>
+				<p class="subtitle">STAGE 1 & 2, CLONACIÓN DE MÓDULOS, KESS 3</p>
+				<p class="description">Optimizamos el software de la ECU para liberar el verdadero rendimiento de tu motor de forma segura y precisa.</p>
+				<a href="/servicios-especiales" class="btn-outline">Saber más ➔</a>
+			</div>
+			<div class="showcase-img-container">
+				<img src="/especiales-img.png" alt="Potencia y Chiptuning" />
+			</div>
+		</div>
+
+		<!-- Fila 4: Domicilio (Texto Derecha) -->
+		<div class="showcase-row reverse animate-on-scroll">
+			<div class="showcase-text">
+				<h2>SERVICIO <br>A DOMICILIO</h2>
+				<p class="subtitle">ASISTENCIA RÁPIDA EN RIONEGRO Y ORIENTE</p>
+				<p class="description">Llevamos nuestra tecnología de diagnóstico directo a donde estés varado. Rescate eléctrico rápido y seguro.</p>
+				<a href="/domicilio" class="btn-outline">Saber más ➔</a>
+			</div>
+			<div class="showcase-img-container">
+				<img src="/domicilio-img.png" alt="Servicio a Domicilio" />
+			</div>
+		</div>
+
+	</section>
+</Layout>
+
+<style>
+	/* --- ESTILOS DEL HERO --- */
+	.hero-showcase {
+		position: relative;
+		width: 100%;
+		height: 75vh;
+		min-height: 500px;
+		display: flex;
+		align-items: center;
+		padding: 0 5%;
+		/* Llamado al fondo local PNG */
+		background-image: url('/hero-bg.png');
+		background-size: cover;
+		background-position: center;
+		background-attachment: fixed;
+		overflow: hidden;
+		border-bottom: 4px solid var(--electric-blue);
+	}
+
+	.hero-overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(90deg, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.6) 50%, rgba(0,229,255,0.1) 100%);
+		z-index: 1;
+	}
+
+	.hero-content {
+		position: relative;
+		z-index: 2;
+		max-width: 600px;
+	}
+
+	.hero-content h1 {
+		font-size: 4rem;
+		font-weight: 900;
+		line-height: 1;
+		margin-bottom: 1rem;
+		text-transform: uppercase;
+		letter-spacing: -1px;
+		text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+	}
+
+	.hero-content .highlight {
+		color: var(--text-main);
+		-webkit-text-stroke: 1px var(--text-main);
+		text-shadow: 0 0 15px var(--electric-blue);
+	}
+
+	.hero-content p {
+		font-size: 1.2rem;
+		margin-bottom: 2rem;
+		color: #e0e0e0;
+		font-weight: 500;
+	}
+
+	.btn-primary {
+		background-color: var(--text-main);
+		color: var(--bg-dark);
+		padding: 1rem 2rem;
+		font-weight: 900;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+		text-decoration: none;
+		border-radius: 4px;
+		display: inline-block;
+		transition: all 0.3s ease;
+	}
+
+	.btn-primary:hover {
+		background-color: var(--electric-blue);
+		box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+		transform: translateY(-2px);
+	}
+
+	/* --- ESTILOS DE LA CUADRÍCULA ALTERNADA --- */
+	.services-grid {
+		padding: 4rem 5%;
+		display: flex;
+		flex-direction: column;
+		gap: 4rem;
+		background-color: var(--bg-dark);
+	}
+
+	.showcase-row {
+		display: flex;
+		align-items: center;
+		gap: 3rem;
+		background: var(--bg-card);
+		border-radius: 12px;
+		overflow: hidden;
+		border: 1px solid rgba(255,255,255,0.05);
+	}
+
+	.showcase-row.reverse {
+		flex-direction: row-reverse;
+	}
+
+	.showcase-text {
+		flex: 1;
+		padding: 3rem;
+	}
+
+	.showcase-text h2 {
+		font-size: 2.8rem;
+		font-weight: 900;
+		line-height: 1.1;
+		margin-bottom: 0.5rem;
+		text-transform: uppercase;
+	}
+
+	.showcase-text .subtitle {
+		font-weight: 700;
+		color: var(--electric-blue);
+		font-size: 0.9rem;
+		margin-bottom: 1.5rem;
+		letter-spacing: 1px;
+	}
+
+	.showcase-text .description {
+		color: #a0a0a0;
+		margin-bottom: 2rem;
+		line-height: 1.6;
+	}
+
+	.showcase-img-container {
+		flex: 1;
+		height: 100%;
+		min-height: 400px;
+		overflow: hidden;
+		position: relative;
+	}
+
+	.showcase-img-container img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		position: absolute;
+		top: 0;
+		left: 0;
+		transition: transform 0.6s ease;
+	}
+
+	.showcase-row:hover .showcase-img-container img {
+		transform: scale(1.05);
+	}
+
+	.btn-outline {
+		display: inline-block;
+		color: var(--text-main);
+		text-decoration: none;
+		font-weight: bold;
+		text-transform: uppercase;
+		border: 2px solid var(--electric-blue);
+		padding: 0.8rem 1.5rem;
+		border-radius: 4px;
+		transition: all 0.3s;
+	}
+
+	.btn-outline:hover {
+		background-color: var(--electric-blue);
+		color: var(--bg-dark);
+	}
+
+	@media (max-width: 900px) {
+		.hero-content h1 {
+			font-size: 2.5rem;
+		}
+		.showcase-row, .showcase-row.reverse {
+			flex-direction: column;
+		}
+		.showcase-text {
+			padding: 2rem;
+		}
+		.showcase-img-container {
+			min-height: 250px;
+			width: 100%;
+		}
+	}
+</style>
+</file>
+
+<file path="src/pages/mantenimiento.astro">
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Mantenimiento Digital">
+	<section class="page-hero animate-on-scroll">
+		<div class="hero-overlay"></div>
+		<div class="page-hero-content">
+			<h1>MANTENIMIENTO <br><span class="highlight">DIGITAL</span></h1>
+			<p>Prevención basada en el análisis de datos de la computadora de tu vehículo.</p>
+		</div>
+	</section>
+
+	<section class="details-section">
+		<div class="intro-text animate-on-scroll">
+			<h2>NO ESPERES A QUE FALLE</h2>
+			<p>El mantenimiento moderno ya no es solo cambiar aceite. Monitoreamos los parámetros vitales de los sensores para prevenir daños costosos antes de que ocurran.</p>
+		</div>
+
+		<div class="features-grid">
+			<div class="feature-card animate-on-scroll">
+				<div class="icon-container">📟</div>
+				<h3>ESCANEO COMPLETO</h3>
+				<p>Lectura profunda de códigos de falla (DTC), borrado de testigos en el tablero y análisis de datos en tiempo real (Live Data).</p>
+			</div>
+			<div class="feature-card animate-on-scroll" style="animation-delay: 0.2s;">
+				<div class="icon-container">🔋</div>
+				<h3>TEST DE BATERÍAS</h3>
+				<p>Pruebas con analizador digital para determinar el estado de salud (SOH), retención de carga y vida útil restante de tu batería.</p>
+			</div>
+			<div class="feature-card animate-on-scroll" style="animation-delay: 0.4s;">
+				<div class="icon-container">💧</div>
+				<h3>INYECCIÓN ELECTRÓNICA</h3>
+				<p>Limpieza por ultrasonido y comprobación de inyectores en banco de pruebas para asegurar una pulverización perfecta y ahorro de combustible.</p>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	/* Mismos estilos base compartidos para mantener el layout intacto */
+	.page-hero { position: relative; width: 100%; height: 50vh; min-height: 400px; display: flex; align-items: center; justify-content: center; text-align: center; background-image: url('/mantenimiento-hero.png'); background-size: cover; background-position: center; border-bottom: 2px solid var(--electric-blue); }
+	.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(18, 18, 18, 0.85); z-index: 1; }
+	.page-hero-content { position: relative; z-index: 2; max-width: 800px; padding: 0 5%; }
+	.page-hero-content h1 { font-size: 3.5rem; font-weight: 900; text-transform: uppercase; margin-bottom: 1rem; letter-spacing: -1px; }
+	.page-hero-content .highlight { color: var(--electric-blue); text-shadow: 0 0 15px rgba(0, 229, 255, 0.4); }
+	.page-hero-content p { font-size: 1.2rem; color: #d0d0d0; }
+	.details-section { padding: 5rem 5%; background-color: var(--bg-dark); }
+	.intro-text { text-align: center; max-width: 700px; margin: 0 auto 4rem auto; }
+	.intro-text h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 1.5rem; }
+	.intro-text p { color: #a0a0a0; font-size: 1.1rem; line-height: 1.7; }
+	.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+	.feature-card { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.05); padding: 3rem 2rem; border-radius: 8px; text-align: center; transition: transform 0.3s, border-color 0.3s; }
+	.feature-card:hover { transform: translateY(-10px); border-color: var(--electric-blue); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+	.icon-container { font-size: 3rem; margin-bottom: 1.5rem; }
+	.feature-card h3 { color: var(--text-main); font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem; }
+	.feature-card p { color: #909090; line-height: 1.6; }
+	@media (max-width: 768px) { .page-hero-content h1 { font-size: 2.5rem; } .intro-text h2 { font-size: 2rem; } }
+</style>
+</file>
+
+<file path="src/pages/reparacion.astro">
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Reparación Eléctrica Avanzada">
+	<!-- HERO (Fondo oscuro con título principal, igual que las otras páginas) -->
+	<section class="page-hero animate-on-scroll">
+		<div class="hero-overlay"></div>
+		<div class="page-hero-content">
+			<h1>REPARACIÓN <br><span class="highlight">AVANZADA</span></h1>
+			<p>Solucionamos fallas eléctricas complejas desde la raíz con instrumentación de precisión.</p>
+		</div>
+	</section>
+
+	<section class="details-section">
+		<!-- TEXTO INTRODUCTORIO CENTRADO -->
+		<div class="intro-text animate-on-scroll">
+			<h2>EXACTITUD EN CADA DIAGNÓSTICO</h2>
+			<p>Olvídate de cambiar piezas al azar o de "adivinar" el problema. Nuestro enfoque se basa en la medición exacta de voltajes, resistencias y señales de osciloscopio para garantizar que la reparación sea definitiva.</p>
+		</div>
+
+		<!-- GRID DE SERVICIOS -->
+		<div class="features-grid">
+			<div class="feature-card animate-on-scroll">
+				<div class="icon-container">🔌</div>
+				<h3>CABLEADO ESTRUCTURAL</h3>
+				<p>Restauración de ramales eléctricos fundidos, sulfatados o mal intervenidos, respetando los diagramas originales del fabricante.</p>
+			</div>
+			<div class="feature-card animate-on-scroll" style="animation-delay: 0.2s;">
+				<div class="icon-container">⚡</div>
+				<h3>SISTEMAS DE CARGA</h3>
+				<p>Diagnóstico, reconstrucción y sustitución de alternadores y motores de arranque con repuestos premium.</p>
+			</div>
+			<div class="feature-card animate-on-scroll" style="animation-delay: 0.4s;">
+				<div class="icon-container">📊</div>
+				<h3>REDES MULTIPLEXADAS</h3>
+				<p>Identificación de cortos y pérdida de comunicación entre módulos en redes CAN BUS, LIN y FlexRay.</p>
+			</div>
+		</div>
+
+		<!-- BANNER DE CONTACTO INFERIOR -->
+		<div class="bottom-cta animate-on-scroll">
+			<img src="/reparacion-banner.png" alt="Taller ElectriCars" class="cta-bg" />
+			<div class="cta-overlay"></div>
+			<div class="cta-content">
+				<h2>¿PROBLEMAS ELÉCTRICOS COMPLEJOS?</h2>
+				<p style="margin-bottom: 2rem; color: #fff; font-size: 1.1rem;">Deja tu vehículo en manos de expertos. Diagnosticamos y reparamos lo que otros no pueden.</p>
+				<a href="https://wa.me/570000000000?text=Hola%20ElectriCars,%20quiero%20agendar%20una%20revisión%20eléctrica" target="_blank" class="btn-primary">AGENDAR REVISIÓN</a>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	/* --- ESTILOS DEL HERO --- */
+	.page-hero { 
+		position: relative; 
+		width: 100%; 
+		height: 50vh; 
+		min-height: 400px; 
+		display: flex; 
+		align-items: center; 
+		justify-content: center; 
+		text-align: center; 
+		background-image: url('/reparacion-hero.png'); 
+		background-size: cover; 
+		background-position: center; 
+		border-bottom: 2px solid var(--electric-blue); 
+	}
+	.hero-overlay { 
+		position: absolute; 
+		top: 0; 
+		left: 0; 
+		width: 100%; 
+		height: 100%; 
+		background: rgba(18, 18, 18, 0.85); 
+		z-index: 1; 
+	}
+	.page-hero-content { 
+		position: relative; 
+		z-index: 2; 
+		max-width: 800px; 
+		padding: 0 5%; 
+	}
+	.page-hero-content h1 { 
+		font-size: 3.5rem; 
+		font-weight: 900; 
+		text-transform: uppercase; 
+		margin-bottom: 1rem; 
+		letter-spacing: -1px; 
+	}
+	.page-hero-content .highlight { 
+		color: var(--electric-blue); 
+		text-shadow: 0 0 15px rgba(0, 229, 255, 0.4); 
+	}
+	.page-hero-content p { 
+		font-size: 1.2rem; 
+		color: #d0d0d0; 
+	}
+	
+	/* --- SECCIÓN PRINCIPAL --- */
+	.details-section { 
+		padding: 5rem 5%; 
+		background-color: var(--bg-dark); 
+	}
+	
+	/* --- TEXTO INTRODUCTORIO CENTRADO --- */
+	.intro-text { 
+		text-align: center; 
+		max-width: 700px; 
+		margin: 0 auto 4rem auto; 
+	}
+	.intro-text h2 { 
+		font-size: 2.5rem; 
+		font-weight: 900; 
+		margin-bottom: 1.5rem; 
+	}
+	.intro-text p { 
+		color: #a0a0a0; 
+		font-size: 1.1rem; 
+		line-height: 1.7; 
+	}
+
+	/* --- GRID DE SERVICIOS --- */
+	.features-grid { 
+		display: grid; 
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+		gap: 2rem; 
+		max-width: 1200px; 
+		margin: 0 auto 5rem auto; 
+	}
+	.feature-card { 
+		background: var(--bg-card); 
+		border: 1px solid rgba(255, 255, 255, 0.05); 
+		padding: 3rem 2rem; 
+		border-radius: 8px; 
+		text-align: center; 
+		transition: transform 0.3s, border-color 0.3s; 
+	}
+	.feature-card:hover { 
+		transform: translateY(-10px); 
+		border-color: var(--electric-blue); 
+		box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+	}
+	.icon-container { 
+		font-size: 3rem; 
+		margin-bottom: 1.5rem; 
+	}
+	.feature-card h3 { 
+		color: var(--text-main); 
+		font-size: 1.4rem; 
+		font-weight: 800; 
+		margin-bottom: 1rem; 
+	}
+	.feature-card p { 
+		color: #909090; 
+		line-height: 1.6; 
+	}
+
+	/* --- BANNER CTA INFERIOR --- */
+	.bottom-cta { 
+		position: relative; 
+		border-radius: 12px; 
+		overflow: hidden; 
+		padding: 5rem 2rem; 
+		text-align: center; 
+		max-width: 1200px; 
+		margin: 0 auto; 
+		border: 1px solid rgba(0, 229, 255, 0.3); 
+	}
+	.cta-bg { 
+		position: absolute; 
+		top: 0; 
+		left: 0; 
+		width: 100%; 
+		height: 100%; 
+		object-fit: cover; 
+		z-index: 1; 
+	}
+	.cta-overlay { 
+		position: absolute; 
+		top: 0; 
+		left: 0; 
+		width: 100%; 
+		height: 100%; 
+		background: linear-gradient(0deg, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.7) 100%); 
+		z-index: 2; 
+	}
+	.cta-content { 
+		position: relative; 
+		z-index: 3; 
+	}
+	.cta-content h2 { 
+		font-size: 2.2rem; 
+		font-weight: 900; 
+		margin-bottom: 1rem; 
+	}
+	.btn-primary { 
+		background-color: var(--electric-blue); 
+		color: var(--bg-dark); 
+		padding: 1rem 2.5rem; 
+		font-weight: 900; 
+		text-transform: uppercase; 
+		letter-spacing: 1px; 
+		text-decoration: none; 
+		border-radius: 4px; 
+		display: inline-block; 
+		transition: all 0.3s ease; 
+		margin-top: 1rem; 
+	}
+	.btn-primary:hover { 
+		background-color: var(--text-main); 
+		box-shadow: 0 0 20px rgba(0, 229, 255, 0.5); 
+		transform: scale(1.05); 
+	}
+
+	/* --- RESPONSIVE --- */
+	@media (max-width: 768px) { 
+		.page-hero-content h1 { font-size: 2.5rem; } 
+		.intro-text h2 { font-size: 2rem; } 
+		.bottom-cta { padding: 3rem 1.5rem; } 
+	}
+</style>
+</file>
+
+<file path="src/pages/servicios-especiales.astro">
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Servicios Especiales y Potenciación">
+	<!-- HERO DE LA SUBPÁGINA -->
+	<section class="page-hero animate-on-scroll">
+		<div class="hero-overlay"></div>
+		<div class="page-hero-content">
+			<h1><span class="highlight">CHIPTUNING</span> & POTENCIA</h1>
+			<p>Llevamos el rendimiento de tu motor al siguiente nivel con reprogramación de ECU y tecnología de punta.</p>
+		</div>
+	</section>
+
+	<!-- DETALLE DE SERVICIOS ESPECIALES -->
+	<section class="special-services-section">
+		<div class="intro-text animate-on-scroll">
+			<h2>DESBLOQUEA EL <br>VERDADERO POTENCIAL</h2>
+			<p>Modificamos el software original de la unidad de mando del motor (ECU) para optimizar la combustión, la presión del turbo y los tiempos de inyección, logrando un aumento significativo de potencia y torque sin comprometer la fiabilidad mecánica.</p>
+		</div>
+
+		<div class="features-grid">
+			<!-- Tarjeta 1 -->
+			<div class="feature-card animate-on-scroll">
+				<div class="icon-container">🔥</div>
+				<h3>STAGE 1 & 2</h3>
+				<p>Incremento seguro de caballos de fuerza (HP) y torque. Reprogramaciones a medida según las modificaciones físicas del vehículo y el tipo de combustible.</p>
+			</div>
+
+			<!-- Tarjeta 2 -->
+			<div class="feature-card animate-on-scroll" style="animation-delay: 0.2s;">
+				<div class="icon-container">⚙️</div>
+				<h3>AJUSTES ESPECÍFICOS</h3>
+				<p>Eliminación de limitadores de velocidad (VMAX), ajuste de corte de revoluciones (RPM), Pops & Bangs, y corrección del retraso del acelerador electrónico.</p>
+			</div>
+
+			<!-- Tarjeta 3 -->
+			<div class="feature-card animate-on-scroll" style="animation-delay: 0.4s;">
+				<div class="icon-container">💻</div>
+				<h3>CLONACIÓN DE MÓDULOS</h3>
+				<p>Lectura, escritura y clonación de computadoras automotrices (ECU/TCU). Emparejamiento de inmovilizadores y programación de llaves con chip.</p>
+			</div>
+		</div>
+
+		<!-- BANNER DE CONTACTO INFERIOR -->
+		<div class="bottom-cta animate-on-scroll">
+			<img src="/kess3-banner.png" alt="Herramienta Kess 3" class="cta-bg" />
+			<div class="cta-overlay"></div>
+			<div class="cta-content">
+				<h2>¿LISTO PARA SENTIR LA DIFERENCIA?</h2>
+				<a href="https://wa.me/570000000000?text=Hola%20ElectriCars,%20quiero%20cotizar%20una%20reprogramación%20para%20mi%20vehículo" target="_blank" class="btn-primary">COTIZAR REPROGRAMACIÓN</a>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	/* --- HERO DE LA SUBPÁGINA --- */
+	.page-hero {
+		position: relative;
+		width: 100%;
+		height: 50vh;
+		min-height: 400px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		/* Recuerda agregar esta imagen en tu carpeta public/ */
+		background-image: url('/potencia-hero.png');
+		background-size: cover;
+		background-position: center;
+		border-bottom: 2px solid var(--racing-red);
+	}
+
+	.hero-overlay {
+		position: absolute;
+		top: 0; left: 0; width: 100%; height: 100%;
+		background: rgba(18, 18, 18, 0.85);
+		z-index: 1;
+	}
+
+	.page-hero-content {
+		position: relative;
+		z-index: 2;
+		max-width: 800px;
+		padding: 0 5%;
+	}
+
+	.page-hero-content h1 {
+		font-size: 3.5rem;
+		font-weight: 900;
+		text-transform: uppercase;
+		margin-bottom: 1rem;
+		letter-spacing: -1px;
+	}
+
+	.page-hero-content .highlight {
+		color: var(--racing-red);
+		text-shadow: 0 0 15px rgba(255, 23, 68, 0.4);
+	}
+
+	.page-hero-content p {
+		font-size: 1.2rem;
+		color: #d0d0d0;
+	}
+
+	/* --- SECCIÓN PRINCIPAL --- */
+	.special-services-section {
+		padding: 5rem 5%;
+		background-color: var(--bg-dark);
+	}
+
+	.intro-text {
+		text-align: center;
+		max-width: 700px;
+		margin: 0 auto 4rem auto;
+	}
+
+	.intro-text h2 {
+		font-size: 2.5rem;
+		font-weight: 900;
+		margin-bottom: 1.5rem;
+		line-height: 1.1;
+	}
+
+	.intro-text p {
+		color: #a0a0a0;
+		font-size: 1.1rem;
+		line-height: 1.7;
+	}
+
+	/* --- GRID DE TARJETAS --- */
+	.features-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 2rem;
+		max-width: 1200px;
+		margin: 0 auto 5rem auto;
+	}
+
+	.feature-card {
+		background: var(--bg-card);
+		border: 1px solid rgba(255, 255, 255, 0.05);
+		padding: 3rem 2rem;
+		border-radius: 8px;
+		text-align: center;
+		transition: transform 0.3s ease, border-color 0.3s ease;
+	}
+
+	.feature-card:hover {
+		transform: translateY(-10px);
+		border-color: var(--racing-red);
+		box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+	}
+
+	.icon-container {
+		font-size: 3rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.feature-card h3 {
+		color: var(--text-main);
+		font-size: 1.4rem;
+		font-weight: 800;
+		margin-bottom: 1rem;
+	}
+
+	.feature-card p {
+		color: #909090;
+		line-height: 1.6;
+	}
+
+	/* --- BANNER INFERIOR --- */
+	.bottom-cta {
+		position: relative;
+		border-radius: 12px;
+		overflow: hidden;
+		padding: 5rem 2rem;
+		text-align: center;
+		max-width: 1200px;
+		margin: 0 auto;
+		border: 1px solid rgba(0, 229, 255, 0.3);
+	}
+
+	.cta-bg {
+		position: absolute;
+		top: 0; left: 0; width: 100%; height: 100%;
+		object-fit: cover;
+		z-index: 1;
+	}
+
+	.cta-overlay {
+		position: absolute;
+		top: 0; left: 0; width: 100%; height: 100%;
+		background: linear-gradient(0deg, rgba(18,18,18,0.95) 0%, rgba(18,18,18,0.7) 100%);
+		z-index: 2;
+	}
+
+	.cta-content {
+		position: relative;
+		z-index: 3;
+	}
+
+	.cta-content h2 {
+		font-size: 2.2rem;
+		font-weight: 900;
+		margin-bottom: 2rem;
+	}
+
+	.btn-primary {
+		background-color: var(--electric-blue);
+		color: var(--bg-dark);
+		padding: 1rem 2.5rem;
+		font-weight: 900;
+		text-transform: uppercase;
+		letter-spacing: 1px;
+		text-decoration: none;
+		border-radius: 4px;
+		display: inline-block;
+		transition: all 0.3s ease;
+	}
+
+	.btn-primary:hover {
+		background-color: var(--text-main);
+		box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+		transform: scale(1.05);
+	}
+
+	@media (max-width: 768px) {
+		.page-hero-content h1 { font-size: 2.5rem; }
+		.intro-text h2 { font-size: 2rem; }
+		.bottom-cta { padding: 3rem 1.5rem; }
+	}
+</style>
+</file>
+
+<file path=".gitignore">
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+</file>
+
+<file path="AGENTS.md">
+## Development
+
+When starting the dev server, use background mode:
+
+```
+astro dev --background
+```
+
+Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+
+## Documentation
+
+Full documentation: https://docs.astro.build
+
+Consult these guides before working on related tasks:
+
+- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
+- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
+- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
+- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
+- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
+- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+</file>
+
+<file path="astro.config.mjs">
+// @ts-check
+import { defineConfig } from 'astro/config';
+
+// https://astro.build/config
+export default defineConfig({});
+</file>
+
+<file path="package.json">
+{
+  "name": "electricars-web",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.1.3"
+  }
+}
+</file>
+
+<file path="README.md">
+# Astro Starter Kit: Minimal
+
+```sh
+npm create astro@latest -- --template minimal
+```
+
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+
+## 🚀 Project Structure
+
+Inside of your Astro project, you'll see the following folders and files:
+
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
+```
+
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+
+Any static assets, like images, can be placed in the `public/` directory.
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## 👀 Want to learn more?
+
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+</file>
+
+<file path="tsconfig.json">
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"]
+}
+</file>
+
+</files>
